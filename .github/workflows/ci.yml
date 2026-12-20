@@ -13,7 +13,7 @@ jobs:
           PIPX_HOME: ${{ runner.temp }}/pipx
           PIPX_BIN_DIR: ${{ runner.temp }}/pipx-bin
         run: |
-          pipx install poetry==2.1.2
+          pipx install --python "$(command -v python)" poetry==2.1.2
           echo "$PIPX_BIN_DIR" >> "$GITHUB_PATH"
       - run: poetry install --with dev
       - run: poetry run pytest -q --strict-markers
