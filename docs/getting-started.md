@@ -63,6 +63,95 @@ Check the wording and include any separate limits you need. Paste the reviewed
 text into a chat or project instructions in ChatGPT or Claude. The provider
 receives what you paste. The copy stays unchanged until you replace it.
 
+## Use MyOS with ChatGPT Dot
+
+Dot can use your rules on your phone, on the web and on desktop. It can
+look up current rules on a connected computer and use a shorter copy in
+Custom Instructions when that computer is offline.
+
+### 1. Generate your Dot instructions
+
+Ask Codex or Claude Code on the computer where you set up MyOS:
+
+> Read my adopted MyOS rules and draft ready-to-use Custom Instructions
+> for ChatGPT Dot. Cover these areas:
+>
+> - **MyOS integration.** When my computer is online, proactively consult
+>   relevant rules through the local MyOS Skill and MCP tools without
+>   waiting for me to ask. Use the saved instructions when it is offline.
+> - **Personal context.** Include only the background, long-term goals and
+>   preferences Dot needs to understand me.
+> - **Principles.** Explain how I judge problems, make decisions and
+>   allocate time and resources.
+> - **Patterns.** Describe mistakes I tend to make and when to flag them.
+> - **Initiative.** Use my goals and principles to decide when to look for
+>   opportunities, make suggestions or stay quiet.
+> - **Permissions and boundaries.** Explain what Dot can do on its own
+>   and what needs my approval.
+>
+> Keep important conditions and exceptions. Combine overlapping points
+> and make each instruction concise and actionable.
+>
+> Leave out private events, sensitive information, original conversations,
+> sources, revision history and unadopted candidates. Do not invent preferences.
+>
+> Show me the complete draft for review before I copy it. Do not upload
+> anything or change MyOS.
+
+Review the draft and remove anything you don't want to share with Dot.
+
+### 2. Save the instructions in Dot
+
+Open [ChatGPT Dot](https://chatgpt.com/dots) and send the reviewed text
+along with this request:
+
+> Save the following as persistent Custom Instructions for future conversations,
+> background research and proactive tasks. Keep existing instructions that
+> don't conflict.
+>
+> Read back the saved instructions and check that they're complete. Tell me
+> exactly what you couldn't save because of length or feature limits.
+> Make sure the instructions persist beyond this conversation.
+
+You can also save them manually on mobile. Open **Customize → Behavior**
+and select your Dot.
+
+Dot can now use the short copy even when the computer running MyOS is offline.
+
+### 3. Connect your computer (optional)
+
+To let Dot look up current rules, open the ChatGPT desktop app on the
+computer running MyOS. Open your Dot's profile, find the computer in its
+device settings and allow access. Keep the computer online with ChatGPT open.
+
+Ask Dot to check the connection:
+
+> Check whether the MyOS Skill and MCP tools are available on my connected
+> computer. Verify access by calling the tools. Don't infer access from chat
+> history. Use read-only checks and leave all settings unchanged.
+
+| Feature | Saved instructions only | With a connected computer |
+| --- | --- | --- |
+| Use Dot on mobile and web | ✓ | ✓ |
+| Use the short copy while the computer is offline | ✓ | ✓ |
+| Check current local rules | — | When online |
+| Read full entries as needed | — | When online |
+
+Connecting your computer grants Dot local access. Full entries can include
+private examples and sources. Stop after step 2 if you only want to share
+the text you reviewed.
+
+### 4. Update your rules
+
+After a significant change in MyOS, ask your local assistant for a new draft.
+Review it and replace the old instructions in Dot. Saved copies do not sync
+automatically.
+
+To select rules yourself and preserve their original wording, use
+[myos export](reference.md#export-selected-rules).
+
+[Official Dot setup guide](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
+
 ## Teach it
 
 MyOS learns only from you, in three ways:

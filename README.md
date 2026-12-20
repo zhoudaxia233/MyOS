@@ -35,6 +35,12 @@ myos setup --yes    # makes the changes
 Restart your assistant and say: *"Set up MyOS with me."* It goes through the
 rules you already keep for it, proposes entries, and saves the ones you approve.
 
+## Use MyOS with ChatGPT Dot
+
+[Generate and save personalized instructions for Dot](docs/getting-started.md#use-myos-with-chatgpt-dot)
+with Codex or Claude Code. Dot can use the reviewed copy while your computer
+is offline. Connecting your computer for live lookups is optional.
+
 ## What is shown, and what is not
 
 Not shown: that answers get better for you. In one private run (55 questions,
