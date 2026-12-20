@@ -8,11 +8,36 @@ from datetime import date
 from pathlib import Path
 
 from .evaluate import DEFAULT_MODEL, DEFAULT_REVIEWER, EFFORTS, SKILL, evaluate
-from .store import CASES_DIR, Store
+from .store import CASES_DIR, ENTRY_RULES, Store, entry_lines
 from . import setup as connect
 from . import sync
 from .tracing import Trace, show, trace_dir
-from .view import MAP_NAME, PIPELINE_NAME, render_map, render_pipeline, write_private
+from .view import MAP_NAME, PIPELINE_NAME, inside, render_map, render_pipeline, write_private
+
+
+def export_rules(store, ids, out):
+    adopted = {a['id']: a for a in store.current() if a['status'] == 'adopted'}
+    if not ids:
+        if out:
+            raise ValueError('Select rules with --only before saving')
+        return [{'id': key, 'title': a['title']} for key, a in adopted.items()]
+    selected = set(ids)
+    if missing := selected - adopted.keys():
+        raise ValueError(f'Unknown or unadopted rules: {sorted(missing)}')
+    lines = ['# Selected MyOS rules', '', ENTRY_RULES, '']
+    for key, a in adopted.items():
+        if key in selected:
+            if not all(isinstance(limit, str) for limit in a['boundaries']):
+                raise ValueError(f'Expected text limits for {key}')
+            lines.extend(entry_lines(a))
+    text = '\n'.join(lines).rstrip('\n') + '\n'
+    if not out:
+        return text
+    path = out.expanduser()
+    if inside(path.parent.resolve(), store.root):
+        raise ValueError('Save the copy outside the MyOS data directory')
+    sync.create_private(path, text)
+    return {'written': str(path), 'rules': len(selected)}
 
 
 def main(argv=None):
@@ -33,6 +58,9 @@ def main(argv=None):
     put.add_argument('payload', type=Path, help='JSON containing asset, expected_revision, authorization')
     check = commands.add_parser('check', help='Validate revisions and preserved migration sources')
     check.add_argument('--strict', action='store_true')
+    export = commands.add_parser('export', help='List adopted titles or preview selected rules for a chatbot')
+    export.add_argument('--only', nargs='+', metavar='ID', help='Include only these adopted rules')
+    export.add_argument('--out', type=Path, help='Save the selection to a new private Markdown file')
     compile_parser = commands.add_parser('compile', help="Print core assets in full and one line per other adopted asset as a Markdown block for a host's always-loaded instructions")
     compile_parser.add_argument('--target', type=Path, action='append', help='Host instruction file holding a MyOS block (repeatable; default: MYOS_SYNC_TARGETS)')
     action = compile_parser.add_mutually_exclusive_group()
@@ -110,6 +138,8 @@ def main(argv=None):
             result = trace.invoke(store.put, payload)
             if (host_sync := sync.after_put(store)) is not None:
                 result['host_sync'] = host_sync
+        elif args.command == 'export':
+            result = export_rules(store, args.only, args.out)
         elif args.command == 'compile':
             targets = args.target or sync.env_targets()
             if args.write or args.dry_run:

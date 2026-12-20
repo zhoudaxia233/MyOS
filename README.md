@@ -11,8 +11,8 @@ judge, how you like work done, and the habits you want pointed out.
 
 - **You approve every rule.** A correction is saved with your own words and
   waits. It becomes a rule when you say so, never because an assistant guessed.
-- **One place, every assistant.** Claude Code and Codex read the same rules,
-  and a change reaches both.
+- **One place to edit.** Claude Code and Codex share updates. For ChatGPT
+  or Claude, [copy selected rules](docs/getting-started.md#use-selected-rules-in-a-chatbot).
 - **It can push back.** A rule can describe a habit of yours, such as widening
   a project when it goes well. The assistant points it out instead of going
   along with it.

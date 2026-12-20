@@ -102,12 +102,16 @@ def save_backup(store, path, text):
     folder.mkdir(parents=True, exist_ok=True, mode=0o700)
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     backup = folder / f'{backup_prefix(path)}{stamp}'
-    fd = os.open(backup, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(fd, 'w', encoding='utf-8', newline='') as f:
-        f.write(text)
+    create_private(backup, text)
     for old in sorted(folder.glob(f'{backup_prefix(path)}*'))[:-KEEP_BACKUPS]:
         old.unlink()
     return backup
+
+
+def create_private(path, text):
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, 'w', encoding='utf-8', newline='') as f:
+        f.write(text)
 
 
 def replace(path, text):

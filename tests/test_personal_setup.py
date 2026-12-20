@@ -77,6 +77,7 @@ def test_setup_installs_the_skill_the_block_and_the_tools_and_repeats_without_ch
     assert text.startswith('# My rules\n\nBe brief.\n\n' + EXPORT_BEGIN) and text.count(EXPORT_BEGIN) == 1 and text.rstrip().endswith(EXPORT_END)
     assert 'No adopted assets yet.' in text
     assert (home / '.codex' / 'AGENTS.md').read_text().startswith(EXPORT_BEGIN)  # created when missing
+    assert (home / '.codex' / 'AGENTS.md').stat().st_mode & 0o777 == 0o600
     assert [p.read_text() for p in (store.root / 'sync-backups').iterdir() if p.name.startswith('CLAUDE.md')] == ['# My rules\n\nBe brief.\n']
 
     targets = f"{(home / '.claude').resolve() / 'CLAUDE.md'}:{(home / '.codex').resolve() / 'AGENTS.md'}"

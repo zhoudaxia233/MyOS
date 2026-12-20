@@ -65,7 +65,8 @@ def skill(dest, apply):
 def block(store, path, apply):
     if path.is_symlink():
         return path, 'blocked', f'is a link; add the block to the real file yourself: myos compile >> {shlex.quote(str(path.resolve()))}'
-    text = sync.read_exact(path) if path.is_file() else ''
+    exists = path.is_file()
+    text = sync.read_exact(path) if exists else ''
     if any(begin in text for begin, _ in sync.MARKERS):
         try:
             sync.block_span(text, path)
@@ -76,12 +77,12 @@ def block(store, path, apply):
     if apply:
         compiled = store.compile() if store.path.exists() else compile_block([])
         gap = '' if not text or text.endswith('\n\n') else '\n' if text.endswith('\n') else '\n\n'
-        if text:
+        if exists:
             sync.save_backup(store, path.parent.resolve() / path.name, text)
             sync.replace(path, text + gap + compiled)
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(compiled, encoding='utf-8')
+            sync.create_private(path, compiled)
     return path, finished(apply), detail
 
 
