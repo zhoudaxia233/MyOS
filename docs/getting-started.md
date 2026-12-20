@@ -52,6 +52,17 @@ unaffected. What you say in the moment always wins over a stored entry.
 MyOS itself cannot send, pay or post anything, and your assistant's own
 approval rules still apply.
 
+## Use selected rules in a chatbot
+
+Ask your local assistant to list adopted titles, then ask it to preview only
+the rules you choose. For example, “Export my short-answer rule for chat.
+Show me the text here first. Leave everything else out.” You can also
+[export it yourself](reference.md#export-selected-rules).
+
+Check the wording and include any separate limits you need. Paste the reviewed
+text into a chat or project instructions in ChatGPT or Claude. The provider
+receives what you paste. The copy stays unchanged until you replace it.
+
 ## Teach it
 
 MyOS learns only from you, in three ways:

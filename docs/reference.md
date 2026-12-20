@@ -16,6 +16,29 @@ Python 3.13 they need. To work on MyOS, clone it and run `poetry install
 The store is one private data directory: the CLI's `--data` option, else
 `MYOS_DATA_DIR`, else `~/.local/share/myos`. It is created on the first write.
 
+## Export selected rules
+
+Use a private terminal. Replace the sample IDs with ones from the first command.
+
+```sh
+myos export
+myos export --only short-answers compare-options
+myos export --only short-answers compare-options --out ~/myos-chat.md
+```
+
+The first command lists adopted IDs and titles. The second prints Markdown.
+The third reads the latest versions again and creates a new file outside the
+data directory (mode `0600` on POSIX). Existing paths, including symlinks,
+are refused. Review the saved file before sharing. Avoid shell redirection,
+which can overwrite files or give them broader permissions.
+
+Only selected adopted entries are included, even for core rules and
+boundaries. An unknown or unadopted ID cancels the entire export. Include
+any limits stored as separate rules explicitly. Each entry contains its
+title, type, text, applicability and limits. Evidence fields are omitted.
+Personal details in those five fields remain visible. Copies are plaintext
+and do not sync. See the [roadmap](roadmap.md) for planned checks.
+
 ## Connect an assistant
 
 An assistant needs three things at user level, so that MyOS works in every
